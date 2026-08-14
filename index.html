@@ -6,194 +6,331 @@
     <title>Convite de Mesversário - Bob Esponja</title>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            padding: 0;
-            background: #00C9FF; /* Cor de fundo principal */
+            padding: 20px;
+            background: #00C9FF;
             background-image: 
                 radial-gradient(white 1px, transparent 1px), 
                 radial-gradient(white 1px, transparent 1px);
             background-position: 0 0, 25px 25px;
-            background-size: 50px 50px; /* Bolinhas de água */
+            background-size: 50px 50px;
             font-family: 'Roboto', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             color: #333;
+            overflow-x: hidden;
         }
 
-        .invitation-card {
-            background: #FFF7AE; /* Amarelo Esponja */
-            border: 10px solid #FFD700; /* Borda Amarela mais escura */
-            border-radius: 40px;
-            padding: 40px;
-            width: 90%;
+        /* Container principal para centralizar e manter responsivo */
+        .card-container {
+            width: 100%;
             max-width: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cartão do Convite */
+        .invitation-card {
+            background: #FFF7AE;
+            border: 10px solid #FFD700;
+            border-radius: 40px;
+            padding: 25px;
+            width: 100%;
             text-align: center;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
             position: relative;
-            overflow: hidden; /* Para manter os elementos dentro */
+            transition: all 0.5s ease;
         }
 
-        /* Detalhes de bolhas nas bordas */
-        .invitation-card::before,
-        .invitation-card::after {
-            content: '';
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-        }
-        .invitation-card::before {
-            top: -15px;
-            left: -15px;
-        }
-        .invitation-card::after {
-            bottom: 20px;
-            right: -10px;
-            width: 60px;
-            height: 60px;
+        /* Tela do WhatsApp (Escondida por padrão) */
+        .whatsapp-card {
+            display: none;
+            background: #ffffff;
+            border: 8px solid #25D366;
+            border-radius: 30px;
+            padding: 25px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
         }
 
         h1 {
             font-family: 'Luckiest Guy', cursive;
-            color: #E31C3A; /* Vermelho Bob Esponja */
-            font-size: 42px;
+            color: #E31C3A;
+            font-size: clamp(32px, 8vw, 42px);
             margin-bottom: 5px;
-            text-shadow: 3px 3px 0 #FFFFFF, 6px 6px 0 #0077BE; /* Efeito de sombra 3D */
-            letter-spacing: 2px;
-            line-height: 1.1;
+            text-shadow: 3px 3px 0 #FFFFFF, 6px 6px 0 #0077BE;
         }
 
         h2 {
             font-family: 'Luckiest Guy', cursive;
-            color: #0077BE; /* Azul Fenda do Biquíni */
-            font-size: 28px;
+            color: #0077BE;
+            font-size: clamp(22px, 6vw, 28px);
             margin-top: 0;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             text-shadow: 2px 2px 0 #FFFFFF;
         }
 
         .character-img {
-            width: 180px; /* Tamanho do Bob Esponja */
-            margin: -20px 0 -30px 0; /* Ajuste para integrar ao design */
+            width: 140px;
+            max-width: 100%;
+            margin: -15px 0 -15px 0;
             filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
         }
 
         .details-container {
             background: #FFFFFF;
-            border: 5px solid #A3DCEB; /* Borda azul clara */
+            border: 5px solid #A3DCEB;
             border-radius: 25px;
-            padding: 25px;
+            padding: 15px;
             margin-top: 10px;
-            position: relative;
             box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
         }
 
         .detail-item {
             display: flex;
             align-items: center;
-            margin-bottom: 18px;
-            font-size: 18px;
+            margin-bottom: 12px;
+            font-size: 16px;
             font-weight: bold;
+            text-align: left;
         }
         .detail-item:last-child {
             margin-bottom: 0;
         }
 
         .icon {
-            font-size: 30px;
-            margin-right: 15px;
+            font-size: 24px;
+            margin-right: 12px;
             width: 30px;
             text-align: center;
+            flex-shrink: 0;
         }
 
         .info-text {
             flex: 1;
-            text-align: left;
-            line-height: 1.4;
         }
 
         .info-label {
             color: #666;
-            font-size: 14px;
+            font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         .info-value {
             color: #2F4F4F;
-            font-size: 20px;
+            font-size: 16px;
         }
 
         .quote {
             font-family: 'Luckiest Guy', cursive;
             color: #E31C3A;
-            font-size: 18px;
-            margin-top: 30px;
-            margin-bottom: 10px;
-            font-weight: normal;
+            font-size: 15px;
+            margin-top: 20px;
             text-shadow: 1px 1px 0 #FFFFFF;
         }
 
-        .rsvp {
+        /* Estilo dos Botões */
+        .btn-action {
+            background-color: #00B16A;
+            color: white;
+            border: none;
+            padding: 12px 20px;
             font-size: 16px;
-            color: #0077BE;
-            font-weight: bold;
-            margin-top: 10px;
+            font-family: 'Luckiest Guy', cursive;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
         }
 
-        /* Pequeno detalhe de estrela do mar */
-        .starfish {
+        .btn-action:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-zap {
+            background-color: #25D366;
+        }
+        .btn-zap:hover {
+            background-color: #1EBE5D;
+        }
+
+        /* Estilos da tela do WhatsApp */
+        .whatsapp-card h1 {
+            color: #25D366;
+            font-size: clamp(26px, 6vw, 32px);
+            text-shadow: none;
+        }
+
+        .whatsapp-card p {
+            font-size: 15px;
+            line-height: 1.4;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .bingo-box {
+            background: #FFF7AE;
+            border: 3px dashed #E31C3A;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #2F4F4F;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 15px;
+            color: #718093;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Animação das bolhas de sabão */
+        .bubble {
             position: absolute;
-            bottom: 10px;
-            left: 20px;
-            font-size: 30px;
-            opacity: 0.5;
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: subir 3s linear infinite;
+            z-index: 1;
         }
 
+        @keyframes subir {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-600px) scale(1.5);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="invitation-card">
-        <!-- Imagem do Bob Esponja (Substitua o link abaixo por uma imagem de alta qualidade se preferir) -->
-        <img src="317506--bob-esponja-calca-quadrada-e-as-maiore-580x0-2.webp" alt="Bob Esponja" class="character-img">
+    <div class="card-container">
+        <!-- TELA 1: O CONVITE -->
+        <div class="invitation-card" id="tela-convite">
+            <img src="Gemini_Generated_Image_ghyy14ghyy14ghyy (1).jfif" alt="Bob Esponja" class="character-img">
 
-        <h1>Convite de</h1>
-        <h2>Mesversário!</h2>
+            <h1>Convite de</h1>
+            <h2>Mesversário!</h2>
 
-        <div class="details-container">
-            <div class="detail-item">
-                <span class="icon">📅</span>
-                <div class="info-text">
-                    <div class="info-label">Data</div>
-                    <div class="info-value">15 de Agosto</div>
+            <div class="details-container">
+                <div class="detail-item">
+                    <span class="icon">📅</span>
+                    <div class="info-text">
+                        <div class="info-label">Data</div>
+                        <div class="info-value">15/08 (15 de Agosto)</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="icon">⏰</span>
+                    <div class="info-text">
+                        <div class="info-label">Horário</div>
+                        <div class="info-value">14:00 (2h)</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="icon">🏠</span>
+                    <div class="info-text">
+                        <div class="info-label">Local</div>
+                        <div class="info-value">Casa da Vovó</div>
+                    </div>
                 </div>
             </div>
-            <div class="detail-item">
-                <span class="icon">⏰</span>
-                <div class="info-text">
-                    <div class="info-label">Horário</div>
-                    <div class="info-value">14:00 (2h)</div>
-                </div>
-            </div>
-            <div class="detail-item">
-                <span class="icon">🏠</span>
-                <div class="info-text">
-                    <div class="info-label">Local</div>
-                    <div class="info-value">Casa da Vovó</div>
-                </div>
-            </div>
+
+            <p class="quote">"Estou pronto, estou pronto, estou pronto!"</p>
+            
+            <button class="btn-action" onclick="irParaWhatsApp()">Confirmar Presença</button>
         </div>
 
-        <p class="quote">"Estou pronto, estou pronto, estou pronto!"</p>
-        <p class="rsvp">Não falte, esperamos por você!</p>
-        
-        <div class="starfish">⭐</div>
+        <!-- TELA 2: WHATSAPP E BINGO (Invisível até clicar no botão) -->
+        <div class="whatsapp-card" id="tela-whatsapp">
+            <h1>Quase lá! 📱</h1>
+            <p>Clique no botão para enviar a confirmação direto no WhatsApp com a mensagem pronta:</p>
+
+            <div class="bingo-box">
+                🎲 <strong>Super Bingo do Bob Esponja:</strong><br><br>
+                Traga algo que você não usa (uma toalha, jarro de planta, ou até uma comida). Depois faremos o bingo com os objetos que vocês trouxeram, valendo mimos surpresa! 🍍🧽
+            </div>
+
+            <!-- Substitua o número 5581999999999 pelo seu número de WhatsApp real (Código do país + DDD + Número) -->
+            <a id="whatsapp-link" href="#" class="btn-action btn-zap" target="_blank">Enviar para o WhatsApp</a>
+
+            <a class="back-link" onclick="voltarConvite()">← Voltar para o convite</a>
+        </div>
     </div>
+
+    <!-- CÓDIGO JAVASCRIPT -->
+    <script>
+        function irParaWhatsApp() {
+            // Lança as bolhas de sabão
+            for (let i = 0; i < 20; i++) {
+                criarBolha();
+            }
+
+            // Configura o link do WhatsApp com a mensagem personalizada atualizada
+            const mensagem = "Olá! Confirmo minha presença no mesversário! 🍍🧽 Já estou sabendo do bingo e vou levar meu objeto para participarmos!";
+            const numeroWhatsApp = "5581999999999"; // <--- Altere para o seu número aqui
+            const linkFinal = `https://api.whatsapp.com/send?phone=$+558199761529&text=${encodeURIComponent(mensagem)}`;
+            document.getElementById('whatsapp-link').href = linkFinal;
+
+            // Troca de tela após um breve momento da animação das bolhas
+            setTimeout(() => {
+                document.getElementById('tela-convite').style.display = 'none';
+                document.getElementById('tela-whatsapp').style.display = 'block';
+            }, 500);
+        }
+
+        function voltarConvite() {
+            document.getElementById('tela-whatsapp').style.display = 'none';
+            document.getElementById('tela-convite').style.display = 'block';
+        }
+
+        function criarBolha() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            const tamanho = Math.random() * 35 + 10;
+            bubble.style.width = tamanho + 'px';
+            bubble.style.height = tamanho + 'px';
+            bubble.style.left = Math.random() * window.innerWidth + 'px';
+            bubble.style.bottom = '0px';
+            
+            document.body.appendChild(bubble);
+
+            setTimeout(() => {
+                bubble.remove();
+            }, 3000);
+        }
+    </script>
 
 </body>
 </html>
