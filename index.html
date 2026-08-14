@@ -296,11 +296,10 @@
                 criarBolha();
             }
 
-            // Configura o link do WhatsApp com a mensagem personalizada atualizada
-            const mensagem = "Olá! Confirmo minha presença no mesversário! 🍍🧽 Já estou sabendo do bingo e vou levar meu objeto para participarmos!";
-            const numeroWhatsApp = "5581999761529"; // <--- Altere para o seu número aqui
-            const linkFinal = `https://api.whatsapp.com/send?phone=$+558199761529&text=${encodeURIComponent(mensagem)}`;
-            document.getElementById('whatsapp-link').href = linkFinal;
+          const mensagem = "Olá! Confirmo minha presença no mesversário! 🍍🧽 Já estou sabendo do bingo e vou levar meu objeto para participarmos!";
+const numeroWhatsApp = "5581999761529"; 
+const linkFinal = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+document.getElementById('whatsapp-link').href = linkFinal;
 
             // Troca de tela após um breve momento da animação das bolhas
             setTimeout(() => {
