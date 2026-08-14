@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Mesversário - Bob Esponja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #00C9FF; /* Cor de fundo principal */
+            background-image: 
+                radial-gradient(white 1px, transparent 1px), 
+                radial-gradient(white 1px, transparent 1px);
+            background-position: 0 0, 25px 25px;
+            background-size: 50px 50px; /* Bolinhas de água */
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .invitation-card {
+            background: #FFF7AE; /* Amarelo Esponja */
+            border: 10px solid #FFD700; /* Borda Amarela mais escura */
+            border-radius: 40px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden; /* Para manter os elementos dentro */
+        }
+
+        /* Detalhes de bolhas nas bordas */
+        .invitation-card::before,
+        .invitation-card::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+        .invitation-card::before {
+            top: -15px;
+            left: -15px;
+        }
+        .invitation-card::after {
+            bottom: 20px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+        }
+
+        h1 {
+            font-family: 'Luckiest Guy', cursive;
+            color: #E31C3A; /* Vermelho Bob Esponja */
+            font-size: 42px;
+            margin-bottom: 5px;
+            text-shadow: 3px 3px 0 #FFFFFF, 6px 6px 0 #0077BE; /* Efeito de sombra 3D */
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Luckiest Guy', cursive;
+            color: #0077BE; /* Azul Fenda do Biquíni */
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 0 #FFFFFF;
+        }
+
+        .character-img {
+            width: 180px; /* Tamanho do Bob Esponja */
+            margin: -20px 0 -30px 0; /* Ajuste para integrar ao design */
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        .details-container {
+            background: #FFFFFF;
+            border: 5px solid #A3DCEB; /* Borda azul clara */
+            border-radius: 25px;
+            padding: 25px;
+            margin-top: 10px;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .info-text {
+            flex: 1;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            color: #2F4F4F;
+            font-size: 20px;
+        }
+
+        .quote {
+            font-family: 'Luckiest Guy', cursive;
+            color: #E31C3A;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-weight: normal;
+            text-shadow: 1px 1px 0 #FFFFFF;
+        }
+
+        .rsvp {
+            font-size: 16px;
+            color: #0077BE;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Pequeno detalhe de estrela do mar */
+        .starfish {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            font-size: 30px;
+            opacity: 0.5;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        <!-- Imagem do Bob Esponja (Substitua o link abaixo por uma imagem de alta qualidade se preferir) -->
+        <img src="317506--bob-esponja-calca-quadrada-e-as-maiore-580x0-2.webp" alt="Bob Esponja" class="character-img">
+
+        <h1>Convite de</h1>
+        <h2>Mesversário!</h2>
+
+        <div class="details-container">
+            <div class="detail-item">
+                <span class="icon">📅</span>
+                <div class="info-text">
+                    <div class="info-label">Data</div>
+                    <div class="info-value">15 de Agosto</div>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="icon">⏰</span>
+                <div class="info-text">
+                    <div class="info-label">Horário</div>
+                    <div class="info-value">14:00 (2h)</div>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="icon">🏠</span>
+                <div class="info-text">
+                    <div class="info-label">Local</div>
+                    <div class="info-value">Casa da Vovó</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="quote">"Estou pronto, estou pronto, estou pronto!"</p>
+        <p class="rsvp">Não falte, esperamos por você!</p>
+        
+        <div class="starfish">⭐</div>
+    </div>
+
+</body>
+</html>
